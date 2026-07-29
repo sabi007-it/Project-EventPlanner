@@ -1,0 +1,474 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+/* ===========================
+   GLOBAL
+=========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  
+  background:
+    radial-gradient(circle at top left, rgba(91, 124, 255, 0.18), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(127, 90, 240, 0.18), transparent 40%),
+    linear-gradient(135deg, #eef3ff, #ffffff);
+}
+
+/* ===========================
+   LOGIN PAGE
+=========================== */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+  /* EXACT SAME BACKGROUND AS REGISTER PAGE */
+  background:
+    radial-gradient(circle at top left, rgba(91, 124, 255, 0.13), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(127, 90, 240, 0.13), transparent 40%),
+    linear-gradient(135deg, #eef3ff, #ffffff);
+}
+
+/* ===========================
+   CONTAINER - Premium Design
+=========================== */
+
+.login-container {
+  width: 100%;
+  max-width: 1450px;
+  min-height: 760px;
+  
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  
+  border-radius: 26px;
+  overflow: hidden;
+  
+  /* Premium glass effect - Borrowed from Register */
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.12);
+  
+  /* Smooth animation */
+  animation: slideUp 0.8s ease;
+  
+  /* Subtle hover effect */
+  transition: 0.4s;
+}
+
+.login-container:hover {
+  transform: translateY(-4px);
+}
+
+/* ===========================
+   LEFT SIDE - Premium Overlay - FIXED
+=========================== */
+
+.login-left {
+  position: relative;
+  overflow: hidden; /* Important: Contains the scaled image */
+}
+
+.login-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../../public/Gemini_Generated_Image_hjgthuhjgthuhjgt.png")
+    center center/cover no-repeat;
+  transform: scale(1.04);
+  transform-origin: center center;
+}
+
+.login-left::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* Ensures overlay covers the image completely */
+  
+  /* Premium gradient overlay - Exactly like Register */
+  background:
+    linear-gradient(
+      rgba(9, 15, 30, 0.35),
+      rgba(7, 12, 22, 0.92)
+    );
+}
+
+.login-left-content {
+  position: relative;
+  z-index: 2; /* Content above everything */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 70px;
+  color: white;
+}
+
+/* Premium typography - Borrowed from Register */
+.login-left-content h1 {
+  font-size: 46px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.login-left-content h2 {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.login-left-content p {
+  max-width: 470px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #d6dce7;
+}
+
+/* ===========================
+   RIGHT SIDE - Soft Background
+=========================== */
+
+.login-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px;
+  
+  /* Softer background - Borrowed from Register */
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff,
+      #fbfcff
+    );
+}
+
+.login-box {
+  width: 100%;
+  max-width: 430px;
+}
+
+/* ===========================
+   TYPOGRAPHY - MAXIMUM VISIBILITY
+=========================== */
+
+/* Login heading - Darkest possible */
+.login-box h2 {
+  font-size: 42px;
+  font-weight: 800;
+  color: #000000 !important; /* Pure black with !important */
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+  text-shadow: none;
+}
+
+/* Subtitle - Darkest possible */
+.subtitle {
+  color: #000000 !important; /* Pure black with !important */
+  font-size: 16px;
+  margin-bottom: 38px;
+  font-weight: 600; /* Bold for better visibility */
+  letter-spacing: 0.2px;
+  opacity: 1 !important;
+}
+
+/* ===========================
+   INPUTS - Maximum Visibility
+=========================== */
+
+.input-group {
+  margin-bottom: 22px;
+}
+
+/* Labels - Darkest possible with premium styling */
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #000000 !important; /* Pure black with !important */
+  font-weight: 800 !important; /* Extra bold */
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  opacity: 1 !important;
+}
+
+/* Premium input styling - Exactly like Register */
+.input-group input {
+  width: 100%;
+  height: 58px;
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-size: 15px;
+  color: #000000 !important; /* Black text in inputs */
+  
+  background: white;
+  border: 2px solid #d9dce6;
+  
+  transition: 0.35s;
+}
+
+.input-group input:hover {
+  border-color: #b9c4ff;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #5b7cff;
+  box-shadow: 0 0 0 5px rgba(91, 124, 255, 0.12);
+  background: white;
+}
+
+/* Input placeholder styling */
+.input-group input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* ===========================
+   LOGIN BUTTON - Premium
+=========================== */
+
+.login-btn {
+  width: 100%;
+  height: 58px;
+  border: none;
+  border-radius: 14px;
+  
+  /* Premium gradient - Borrowed from Register */
+  background:
+    linear-gradient(
+      135deg,
+      #4169ff,
+      #6a5cff
+    );
+  
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  
+  transition: 0.35s;
+  margin-top: 8px;
+}
+
+.login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 35px rgba(65, 105, 255, 0.3);
+}
+
+/* ===========================
+   GOOGLE BUTTON - Premium
+=========================== */
+
+.google-btn {
+  width: 100%;
+  margin-top: 18px;
+  height: 58px;
+  border-radius: 14px;
+  
+  /* Premium styling - Borrowed from Register */
+  border: 1px solid #e5e7eb;
+  background: white;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  
+  font-size: 15px;
+  font-weight: 600;
+  color: #000000 !important; /* Black text */
+  cursor: pointer;
+  
+  transition: 0.35s;
+}
+
+.google-btn:hover {
+  transform: translateY(-2px);
+  border-color: #5b7cff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  background: #f8fafc;
+}
+
+.google-icon {
+  font-size: 24px;
+}
+
+/* ===========================
+   LINKS - Maximum Visibility
+=========================== */
+
+.bottom-text {
+  text-align: center;
+  margin-top: 28px;
+  color: #000000 !important; /* Pure black */
+  font-weight: 600;
+}
+
+.bottom-text a {
+  color: #4169ff !important;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.bottom-text a:hover {
+  color: #1e40af !important;
+  text-decoration: underline;
+}
+
+/* ===========================
+   POPUP - Fixed Dark Theme
+=========================== */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  z-index: 999;
+}
+
+/* Dark popup - Matches Login page */
+.popup-box {
+  width: 90%;
+  max-width: 370px;
+  padding: 40px;
+  border-radius: 18px;
+  text-align: center;
+  
+  /* Dark theme - Borrowed from Register */
+  background: #111827;
+  color: white;
+  
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.18);
+  animation: popup 0.35s ease;
+}
+
+.popup-box p {
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+/* ===========================
+   ANIMATIONS - Premium
+=========================== */
+
+/* Premium popup animation */
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Premium slideUp animation - Borrowed from Register */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Keep fadeIn for backward compatibility */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 1100px) {
+  .login-container {
+    grid-template-columns: 1fr;
+    max-width: 700px;
+  }
+
+  .login-left {
+    display: none;
+  }
+
+  .login-right {
+    padding: 60px 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .login-page {
+    padding: 20px;
+  }
+
+  .login-container {
+    border-radius: 20px;
+    min-height: auto;
+  }
+
+  .login-container:hover {
+    transform: none; /* Remove hover on mobile */
+  }
+
+  .login-right {
+    padding: 35px 25px;
+  }
+
+  .login-box h2 {
+    font-size: 34px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .input-group input {
+    height: 54px;
+    padding: 14px 16px;
+  }
+
+  .login-btn {
+    height: 54px;
+  }
+
+  .google-btn {
+    height: 54px;
+  }
+}

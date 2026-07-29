@@ -1,0 +1,492 @@
+/* =========================================================
+   PREMIUM VERIFY PAGE
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: "Inter", sans-serif;
+  background: #071321;
+}
+
+/* =========================================================
+   BACKGROUND
+   ========================================================= */
+
+.verify-page {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at top left, #1b3d68 0%, transparent 35%),
+    radial-gradient(circle at bottom right, #0d9488 0%, transparent 30%),
+    linear-gradient(135deg, #08111f, #101d32, #0a1325);
+
+  animation: pageFade 0.8s ease;
+}
+
+/* Animated blobs */
+
+.verify-page::before,
+.verify-page::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.28;
+  animation: floatBlob 12s ease-in-out infinite;
+}
+
+.verify-page::before {
+  background: #00d4ff;
+  top: -150px;
+  left: -120px;
+}
+
+.verify-page::after {
+  background: #7c3aed;
+  bottom: -160px;
+  right: -120px;
+  animation-delay: 5s;
+}
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.verify-container {
+  width: 100%;
+  max-width: 1450px;
+
+  min-height: 720px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  border-radius: 28px;
+
+  overflow: hidden;
+
+  position: relative;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px rgba(255, 255, 255, 0.15);
+
+  animation: cardUp 0.8s ease;
+}
+
+/* =========================================================
+   LEFT SIDE
+   ========================================================= */
+
+.verify-left {
+  position: relative;
+}
+
+.verify-left-content {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  padding: 70px;
+
+  color: white;
+
+  background:
+    linear-gradient(rgba(7, 14, 24, 0.72), rgba(7, 14, 24, 0.78)),
+    url("../../public/Gemini_Generated_Image_x72b7ox72b7ox72b.png") center
+      center/cover no-repeat;
+}
+
+.verify-left-content h1 {
+  font-size: 46px;
+  font-weight: 800;
+
+  margin-bottom: 15px;
+
+  letter-spacing: 1px;
+}
+
+.verify-left-content h2 {
+  font-size: 28px;
+  font-weight: 600;
+
+  margin-bottom: 20px;
+
+  color: #ffffff;
+}
+
+.verify-left-content p {
+  color: #d8dde6;
+
+  line-height: 1.9;
+
+  font-size: 16px;
+
+  max-width: 470px;
+}
+
+/* =========================================================
+   RIGHT SIDE
+   ========================================================= */
+
+.verify-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 60px;
+}
+
+.verify-box {
+  width: 100%;
+  max-width: 470px;
+
+  animation: fadeRight 0.8s ease;
+}
+
+.verify-box h2 {
+  font-size: 36px;
+  font-weight: 800;
+
+  color: white;
+
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #bfc9d6;
+
+  margin-bottom: 35px;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.input-group {
+  margin-bottom: 25px;
+}
+
+.input-group label {
+  display: block;
+
+  color: #d8dee9;
+
+  margin-bottom: 10px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.verify-page .input-group input {
+  width: 100%;
+
+  padding: 18px;
+
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  color: white;
+
+  font-size: 28px;
+
+  text-align: center;
+
+  letter-spacing: 0.55rem;
+
+  transition: 0.35s;
+
+  backdrop-filter: blur(15px);
+}
+
+.verify-page .input-group input::placeholder {
+  color: #9ca3af;
+}
+
+.verify-page .input-group input:focus {
+  outline: none;
+
+  border-color: #38bdf8;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  box-shadow:
+    0 0 0 5px rgba(56, 189, 248, 0.15),
+    0 12px 35px rgba(0, 212, 255, 0.18);
+
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   VERIFY BUTTON
+   ========================================================= */
+
+.verify-btn {
+  width: 100%;
+
+  padding: 17px;
+
+  border: none;
+
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  color: white;
+
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+
+  transition: 0.35s;
+
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.35);
+}
+
+.verify-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 22px 45px rgba(6, 182, 212, 0.45);
+
+  background: linear-gradient(135deg, #3b82f6, #0891b2);
+}
+
+.verify-btn:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   SECURITY MESSAGE
+   ========================================================= */
+
+.security-note {
+  margin-top: 22px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  color: #cfd8e3;
+
+  font-size: 14px;
+}
+
+.security-note svg {
+  color: #22c55e;
+}
+
+/* =========================================================
+   POPUP
+   ========================================================= */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.55);
+
+  backdrop-filter: blur(10px);
+
+  z-index: 9999;
+}
+
+.popup-box {
+  width: 92%;
+  max-width: 380px;
+
+  padding: 30px;
+
+  text-align: center;
+
+  border-radius: 22px;
+
+  color: white;
+
+  background: rgba(18, 25, 39, 0.96);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(20px);
+
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+
+  animation: popupScale 0.3s ease;
+}
+
+.popup-box p {
+  font-size: 16px;
+
+  line-height: 1.7;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes popupScale {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatBlob {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(35px, -40px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .verify-container {
+    grid-template-columns: 1fr;
+  }
+
+  .verify-left {
+    display: none;
+  }
+
+  .verify-right {
+    padding: 50px 35px;
+  }
+}
+
+@media (max-width: 768px) {
+  .verify-page {
+    padding: 18px;
+  }
+
+  .verify-container {
+    border-radius: 22px;
+  }
+
+  .verify-right {
+    padding: 35px 25px;
+  }
+
+  .verify-box h2 {
+    font-size: 30px;
+  }
+
+  .verify-page .input-group input {
+    font-size: 22px;
+
+    letter-spacing: 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .verify-box h2 {
+    font-size: 26px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .verify-btn {
+    padding: 15px;
+  }
+
+  .verify-page .input-group input {
+    font-size: 20px;
+
+    letter-spacing: 0.3rem;
+  }
+}
